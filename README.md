@@ -7,7 +7,7 @@ The module creates:
 - The `SecretStore` Kubernetes resource registering the secret store with the Operator, either cluster-wide or Environment-local. It points the Operator at the namespace holding the Kubernetes Secrets, called the secrets namespace
 - Optionally, the secrets namespace itself
 
-The module does not create any access objects. The Operator service account already has access to Secrets in all namespaces of the cluster through the RBAC objects of the Operator installation.
+The module does not create any Kubernetes RBAC objects. The Operator service account already has access to Secrets in all namespaces of the cluster through the RBAC objects of the Operator installation.
 
 > [!NOTE]
 > The module does not register the secret store with the Platform Orchestrator. Follow the [instructions](https://developer.humanitec.com/platform-orchestrator/guides/platform-engineers/security/connect-secret-stores/connect-to-kubernetes-secrets/#register-the-secret-store-with-the-platform-orchestrator) to do so, using the same secret store ID. The Platform Orchestrator cannot write secrets to a Kubernetes Secrets store. Create the Kubernetes Secrets in the secrets namespace yourself, and use [secret references](#reference-secrets) to them.
