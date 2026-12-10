@@ -199,8 +199,8 @@ The Operator stores the [resource cookies](https://developer.humanitec.com/platf
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0 |
-| <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | = 3.5.0 |
-| <a name="requirement_random"></a> [random](#requirement\_random) | = 3.9.1 |
+| <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 3 |
+| <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.3 |
 
 ## Modules
 
@@ -210,10 +210,10 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [kubernetes_manifest.secret_store](https://registry.terraform.io/providers/hashicorp/kubernetes/3.5.0/docs/resources/manifest) | resource |
-| [kubernetes_namespace_v1.secrets](https://registry.terraform.io/providers/hashicorp/kubernetes/3.5.0/docs/resources/namespace_v1) | resource |
-| [random_string.secret_store_id_suffix](https://registry.terraform.io/providers/hashicorp/random/3.9.1/docs/resources/string) | resource |
-| [kubernetes_resources.secret_store_crd](https://registry.terraform.io/providers/hashicorp/kubernetes/3.5.0/docs/data-sources/resources) | data source |
+| [kubernetes_manifest.secret_store](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/manifest) | resource |
+| [kubernetes_namespace_v1.secrets](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1) | resource |
+| [random_string.secret_store_id_suffix](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string) | resource |
+| [kubernetes_resources.secret_store_crd](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/data-sources/resources) | data source |
 
 ## Inputs
 
