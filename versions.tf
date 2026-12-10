@@ -3,15 +3,14 @@ terraform {
   required_version = ">= 1.9.0"
 
   required_providers {
-    # TODO: Relax the version constraints of the hashicorp/* providers again, e.g. to "~> 3".
-    # They are pinned to the latest releases before 2026-12-04 due to a security incident.
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "= 3.5.0"
+      version = "~> 3"
     }
+    # 3.3.0 introduced the numeric attribute of the random_string resource.
     random = {
       source  = "hashicorp/random"
-      version = "= 3.9.1"
+      version = "~> 3.3"
     }
   }
 }
