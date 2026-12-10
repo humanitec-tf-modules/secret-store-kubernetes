@@ -197,7 +197,7 @@ The Operator stores the [resource cookies](https://developer.humanitec.com/platf
 ## Requirements
 
 | Name | Version |
-| ---- | ------- |
+|------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0 |
 | <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | = 3.5.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | = 3.9.1 |
@@ -209,7 +209,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-| ---- | ---- |
+|------|------|
 | [kubernetes_manifest.secret_store](https://registry.terraform.io/providers/hashicorp/kubernetes/3.5.0/docs/resources/manifest) | resource |
 | [kubernetes_namespace_v1.secrets](https://registry.terraform.io/providers/hashicorp/kubernetes/3.5.0/docs/resources/namespace_v1) | resource |
 | [random_string.secret_store_id_suffix](https://registry.terraform.io/providers/hashicorp/random/3.9.1/docs/resources/string) | resource |
@@ -218,7 +218,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-| ---- | ----------- | ---- | ------- | :------: |
+|------|-------------|------|---------|:--------:|
 | <a name="input_operator_namespace"></a> [operator\_namespace](#input\_operator\_namespace) | Name of the Kubernetes namespace of the Humanitec Operator. | `string` | `"humanitec-operator-system"` | no |
 | <a name="input_secret_store_cluster_wide"></a> [secret\_store\_cluster\_wide](#input\_secret\_store\_cluster\_wide) | Whether the secret store is cluster-wide, i.e. usable by all Deployments onto the cluster. A cluster-wide store is created in the `operator_namespace`. If `false`, the store is Environment-local and created in `secret_store_namespace`, so it can only be used by Deployments into that namespace. | `bool` | `true` | no |
 | <a name="input_secret_store_default"></a> [secret\_store\_default](#input\_secret\_store\_default) | Whether the secret store is the default secret store of the Operator. Only a cluster-wide secret store can be the default store, so set it to `false` for an Environment-local store. The Operator stores resource cookies as Kubernetes Secrets in the `secrets_namespace` of the default store. | `bool` | `true` | no |
@@ -232,7 +232,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-| ---- | ----------- |
+|------|-------------|
 | <a name="output_secret_store_id"></a> [secret\_store\_id](#output\_secret\_store\_id) | ID of the secret store, i.e. the name of the Kubernetes `SecretStore` resource. This is either `secret_store_id` or the generated ID. Use it as the `store` in secret references. |
 | <a name="output_secret_store_namespace"></a> [secret\_store\_namespace](#output\_secret\_store\_namespace) | Name of the Kubernetes namespace of the `SecretStore` resource. This is the Operator namespace for a cluster-wide store, or the Environment namespace for an Environment-local store. |
 | <a name="output_secret_store_ready"></a> [secret\_store\_ready](#output\_secret\_store\_ready) | Whether the module manages the `SecretStore` resource. This is `false` if the `SecretStore` CRD was not present on the cluster during planning. In that case, apply the configuration again once the Operator is installed. See [Installation order](#installation-order). |
