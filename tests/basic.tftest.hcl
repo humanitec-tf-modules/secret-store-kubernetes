@@ -480,3 +480,23 @@ run "existing_secrets_namespace_rejects_namespace_settings" {
     var.secrets_namespace_annotations,
   ]
 }
+
+run "rejects_invalid_operator_namespace" {
+  command = plan
+
+  variables {
+    operator_namespace = "Humanitec"
+  }
+
+  expect_failures = [var.operator_namespace]
+}
+
+run "rejects_too_long_operator_namespace" {
+  command = plan
+
+  variables {
+    operator_namespace = "a123456789012345678901234567890123456789012345678901234567890123"
+  }
+
+  expect_failures = [var.operator_namespace]
+}

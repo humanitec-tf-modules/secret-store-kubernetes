@@ -1,3 +1,12 @@
+# Validation of Kubernetes names
+
+locals {
+  # RFC 1123 DNS label, as used by Kubernetes for names of namespaces and most resources: lowercase alphanumeric
+  # characters or '-', starting and ending with an alphanumeric character, at most 63 characters long
+  dns1123_label_regex = "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
+  dns1123_label_error = "must consist of lowercase alphanumeric characters or '-', start and end with an alphanumeric character, and be at most 63 characters long"
+}
+
 # Secret store
 
 variable "secret_store_id" {
@@ -7,8 +16,8 @@ variable "secret_store_id" {
   default     = null
 
   validation {
-    condition     = var.secret_store_id == null || (can(regex("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$", var.secret_store_id)) && length(coalesce(var.secret_store_id, "-")) <= 63)
-    error_message = "secret_store_id must consist of lowercase alphanumeric characters or '-', start and end with an alphanumeric character, and be at most 63 characters long"
+    condition     = var.secret_store_id == null || can(regex(local.dns1123_label_regex, var.secret_store_id))
+    error_message = "secret_store_id ${local.dns1123_label_error}"
   }
 }
 variable "secret_store_cluster_wide" {
@@ -29,8 +38,8 @@ variable "secret_store_namespace" {
   }
 
   validation {
-    condition     = var.secret_store_namespace == null || (can(regex("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$", var.secret_store_namespace)) && length(coalesce(var.secret_store_namespace, "-")) <= 63)
-    error_message = "secret_store_namespace must consist of lowercase alphanumeric characters or '-', start and end with an alphanumeric character, and be at most 63 characters long"
+    condition     = var.secret_store_namespace == null || can(regex(local.dns1123_label_regex, var.secret_store_namespace))
+    error_message = "secret_store_namespace ${local.dns1123_label_error}"
   }
 
   validation {
@@ -58,8 +67,8 @@ variable "secrets_namespace" {
   nullable    = false
 
   validation {
-    condition     = can(regex("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$", var.secrets_namespace)) && length(var.secrets_namespace) <= 63
-    error_message = "secrets_namespace must consist of lowercase alphanumeric characters or '-', start and end with an alphanumeric character, and be at most 63 characters long"
+    condition     = can(regex(local.dns1123_label_regex, var.secrets_namespace))
+    error_message = "secrets_namespace ${local.dns1123_label_error}"
   }
 
   validation {
@@ -108,4 +117,9 @@ variable "operator_namespace" {
   type        = string
   nullable    = false
   default     = "humanitec-operator-system"
+
+  validation {
+    condition     = can(regex(local.dns1123_label_regex, var.operator_namespace))
+    error_message = "operator_namespace ${local.dns1123_label_error}"
+  }
 }
