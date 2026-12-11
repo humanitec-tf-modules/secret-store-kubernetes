@@ -25,7 +25,7 @@ The secrets namespace must not be the Operator namespace, which the module verif
 
 The module creates the `SecretStore` resource using a `kubernetes_manifest`, which reads the `SecretStore` custom resource definition (CRD) from the cluster during planning. The Humanitec Operator installs this CRD.
 
-So that you can install the Operator in the same OpenTofu/Terraform configuration as the module, the module checks for the CRD during planning. If the CRD is missing, the module skips the `SecretStore`. It still creates the secrets namespace if `secrets_namespace_create` is `true`, shows the warning `SecretStore CRD not found`, and returns `false` in the `secret_store_ready` output.
+So that you can install the Operator in the same OpenTofu/Terraform configuration as the module, the module checks for the CRD during planning. If the CRD is missing, the module skips the `SecretStore`. It still creates the secrets namespace if `secrets_namespace_create` is `true`, shows the warning `SecretStore CRD not found or being deleted`, and returns `false` in the `secret_store_ready` output.
 
 If you install the Operator in the same run as the module, this takes two consecutive applies without any configuration change in between:
 
@@ -34,7 +34,7 @@ If you install the Operator in the same run as the module, this takes two consec
 
 If the Operator is already installed, a single apply is sufficient.
 
-The module checks for the CRD on every plan, not only on the first one. If a later plan does not find the CRD, or finds it being deleted, e.g. while the Operator is uninstalled and installed again, the plan destroys the `SecretStore` resource it created before, and again only shows the warning `SecretStore CRD not found`. Kubernetes deletes all `SecretStore` resources together with their CRD, so the `SecretStore` is gone from the cluster in that case anyway, and the next apply after the CRD is back creates it again. Until then, Deployments using the secret store fail. Review plans showing the warning before applying them, in particular in automated pipelines.
+The module checks for the CRD on every plan, not only on the first one. If a later plan does not find the CRD, or finds it being deleted, e.g. while the Operator is uninstalled and installed again, the plan destroys the `SecretStore` resource it created before, and again only shows the warning `SecretStore CRD not found or being deleted`. Kubernetes deletes all `SecretStore` resources together with their CRD, so the `SecretStore` is gone from the cluster in that case anyway, and the next apply after the CRD is back creates it again. Until then, Deployments using the secret store fail. Review plans showing the warning before applying them, in particular in automated pipelines.
 
 The cluster itself must already exist when you plan the module, as the `kubernetes` provider needs to connect to it. If the same configuration also creates the cluster, apply the cluster first, e.g. using `-target`.
 

@@ -59,7 +59,7 @@ locals {
 check "secret_store_crd" {
   assert {
     condition     = local.secret_store_crd_ready
-    error_message = "SecretStore CRD not found: the SecretStore object on the cluster was not created. Run apply again once the Operator is installed."
+    error_message = "SecretStore CRD not found or being deleted: the SecretStore is not managed in this run (an existing one will be destroyed). Run apply again once the Operator is installed."
   }
 }
 
